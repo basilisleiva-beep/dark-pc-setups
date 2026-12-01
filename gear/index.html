@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Get the look: dark desk lights and gear</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The lights and desk gear behind dark, moody desk setups: light bars, LED strips, warm lamps, monitor arms and more.">
+  <meta name="p:domain_verify" content="6f50d6c13fb81b317ff7c9dda2d3a770">
+  <style>
+    :root { --bg:#0b0b10; --panel:#15151d; --text:#ecebf2; --muted:#a6a3b5; --accent:#b79cff; --accent-ink:#17122b; --glow:#2a2140; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    a { color:var(--accent); }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 16px; }
+    header { padding:28px 0 8px; }
+    header a { letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; color:var(--muted); text-decoration:none; }
+    .hero { display:grid; grid-template-columns:minmax(0,320px) 1fr; gap:32px; align-items:center; margin:20px 0 36px; padding:24px;
+      background:radial-gradient(120% 140% at 30% 0%, var(--glow) 0%, var(--panel) 55%); border:1px solid #262633; border-radius:20px; }
+    .hero.no-photo { grid-template-columns:1fr; }
+    .hero img { width:100%; height:auto; display:block; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.55); }
+    h1 { font-size:clamp(1.8rem,3.4vw,2.6rem); line-height:1.15; margin:0 0 12px; }
+    .hero p { color:var(--muted); margin:0 0 16px; }
+    .cta { display:inline-block; background:var(--accent); color:var(--accent-ink); font-weight:700; text-decoration:none; padding:14px 28px; border-radius:999px; font-size:1.05rem; }
+    .cta:hover, .cta:focus-visible { filter:brightness(1.1); }
+    .cta:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    h2 { font-size:1.3rem; margin:0 0 16px; }
+    .gear-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+    .gear { margin:0; background:var(--panel); border:1px solid #262633; border-radius:14px; overflow:hidden; transition:transform .2s ease, border-color .2s ease; }
+    .gear:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .gear a { display:block; text-decoration:none; color:inherit; }
+    .gear img { width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; display:block; }
+    .gear figcaption { padding:10px 14px; font-size:.82rem; color:var(--muted); border-top:1px solid #222230; background:#12121a; }
+    .gear figcaption strong { display:block; color:var(--text); font-size:.92rem; margin-bottom:2px; }
+    .gear figcaption em { display:block; font-style:normal; margin-top:6px; font-size:.75rem; color:var(--accent); letter-spacing:.04em; text-transform:uppercase; }
+    .disclosure { font-size:.78rem; color:var(--muted); margin-top:14px; }
+    .screen { margin:48px 0 0; padding:24px; background:var(--panel); border:1px solid #262633; border-radius:20px; display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; justify-content:space-between; }
+    .screen p { margin:0; color:var(--muted); max-width:620px; }
+    .screen strong { color:var(--text); }
+    footer { padding:32px 0 48px; color:var(--muted); font-size:.85rem; }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; padding:16px; gap:20px; } .hero img { max-width:180px; margin:0 auto; } h1 { margin-bottom:8px; } .hero p { margin-bottom:12px; font-size:.95rem; } .gear-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="../">The Night Shift Desk</a></header>
+
+    <section class="hero" id="hero">
+      <img id="pinPhoto" alt="The dark desk setup from the pin" hidden>
+      <div>
+        <h1>Get the look</h1>
+        <p>A dark desk like this comes down to a few things: soft light behind the screen, a warm or coloured glow in the room, and a clean desk surface. Here is the gear that does it.</p>
+        <a class="cta" href="#gear">See the gear</a>
+      </div>
+    </section>
+
+    <section id="gear">
+      <h2>Lights and gear for a dark desk</h2>
+      <div class="gear-grid" id="gearGrid"></div>
+      <p class="disclosure">Gear photos show the kind of item in real dark setups, not the exact product. As an Amazon Associate I earn from qualifying purchases. Gear links go to Amazon.com.</p>
+    </section>
+
+    <section class="screen">
+      <p><strong>Make the screen match the room.</strong> The Night Shift Desk is a calm dark new-tab page with a clock, tasks and a focus timer, in purple, teal or amber glow. There is a free Lite version.</p>
+      <a class="cta" id="screenLink" href="../">Try it on the site</a>
+    </section>
+
+    <footer>The Night Shift Desk • dark desk setups for late nights</footer>
+  </div>
+
+  <script>
+    (function () {
+      var GC_CODE = "nightshiftdesk";
+      var AMAZON_TAG = "deskaftershif-20";
+      // Same 8 products as the "Get the look" cards on the home page (checked in stock 16/11; no prices or ratings, Amazon rules).
+      var GEAR = {
+        "light-bar":   { asin: "B08DKQ3JG1", q: "monitor light bar", name: "Monitor light bar", line: "Quntis light bar: soft light, no screen glare", alt: "Monitor light bar in a dark desk setup" },
+        "led-strip":   { asin: "B0991Q94KP", q: "led strip lights for desk", name: "LED strip lights", line: "Govee RGBIC strip for the glow behind the desk", alt: "LED strip lights in a dark desk setup" },
+        "desk-lamp":   { asin: "B0C277LF46", q: "dimmable desk lamp warm light", name: "Warm desk lamp", line: "Honeywell dimmable lamp for late hours", alt: "Warm desk lamp in a dark desk setup" },
+        "monitor-arm": { asin: "B07T5SY43L", q: "monitor arm desk mount", name: "Monitor arm", line: "HUANUO dual arm: floating screens, clean desk", alt: "Monitor arm in a dark desk setup" },
+        "desk-mat":    { asin: "B082F5ZLS5", q: "large black desk mat", name: "Black desk mat", line: "Aothia desk pad, the dark base of the setup", alt: "Black desk mat in a dark desk setup" },
+        "keyboard":    { asin: "B0D14N2QZF", q: "mechanical keyboard backlit", name: "Backlit keyboard", line: "AULA F75 Pro, glowing keys for a dark room", alt: "Backlit keyboard in a dark desk setup" },
+        "smart-bulbs": { asin: "B09B7NQT2K", q: "smart led light bulbs color", name: "Color smart bulbs", line: "Govee bulbs for purple, teal or amber glow", alt: "Color smart bulbs in a dark desk setup" },
+        "cable-tray":  { asin: "B0BZ3GHM8N", q: "cable management tray under desk", name: "Cable tray", line: "Metal mesh tray that hides the cables", alt: "Cable tray in a dark desk setup" }
+      };
+      // The pin's light group (g=warm|neon|pc) decides which gear comes first.
+      var ORDER = {
+        warm: ["desk-lamp", "light-bar", "smart-bulbs", "monitor-arm", "desk-mat", "keyboard", "led-strip", "cable-tray"],
+        neon: ["led-strip", "smart-bulbs", "keyboard", "light-bar", "monitor-arm", "desk-mat", "cable-tray", "desk-lamp"],
+        pc:   ["keyboard", "led-strip", "monitor-arm", "light-bar", "desk-mat", "cable-tray", "smart-bulbs", "desk-lamp"]
+      };
+
+      var params; try { params = new URLSearchParams(window.location.search); } catch (e) { params = { get: function () { return ""; } }; }
+      var pin = (params.get("pin") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+      if (pin && pin.indexOf("pin_") !== 0) pin = "pin_" + pin;
+      var group = ORDER[params.get("g")] ? params.get("g") : "warm";
+
+      function countEvent(name) {
+        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+      }
+
+      // Show the pin the visitor came from, so the page continues the picture they tapped.
+      var photo = document.getElementById("pinPhoto");
+      if (pin) {
+        photo.onload = function () { photo.hidden = false; };
+        photo.onerror = function () { document.getElementById("hero").classList.add("no-photo"); };
+        photo.src = "../pins/" + pin + ".png";
+      } else {
+        document.getElementById("hero").classList.add("no-photo");
+      }
+
+      var grid = document.getElementById("gearGrid");
+      ORDER[group].forEach(function (key) {
+        var g = GEAR[key];
+        var fig = document.createElement("figure");
+        fig.className = "gear";
+        var a = document.createElement("a");
+        a.href = "https://www.amazon.com/dp/" + g.asin + "?tag=" + AMAZON_TAG;
+        a.rel = "sponsored noopener";
+        a.target = "_blank";
+        var img = document.createElement("img");
+        img.src = "../look/" + key + ".jpg";
+        img.alt = g.alt;
+        img.loading = "lazy";
+        img.width = 600;
+        img.height = 900;
+        var cap = document.createElement("figcaption");
+        var s = document.createElement("strong");
+        s.textContent = g.name;
+        var em = document.createElement("em");
+        em.textContent = "View on Amazon";
+        cap.appendChild(s);
+        cap.appendChild(document.createTextNode(g.line));
+        cap.appendChild(em);
+        a.appendChild(img);
+        a.appendChild(cap);
+        a.addEventListener("click", function () { countEvent("click-amazon-gear-" + g.q.replace(/\s+/g, "-")); });
+        fig.appendChild(a);
+        grid.appendChild(fig);
+      });
+
+      // The startpage link keeps the pin id, so a later sale still shows which pin it came from.
+      var screenLink = document.getElementById("screenLink");
+      screenLink.href = "../" + (pin ? "?pin=" + encodeURIComponent(pin) + "&from=gear" : "?from=gear");
+      screenLink.addEventListener("click", function () { countEvent("click-gear-startpage"); });
+
+      if (GC_CODE) {
+        var gc = document.createElement("script");
+        gc.async = true;
+        gc.src = "https://gc.zgo.at/count.js";
+        gc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+        document.head.appendChild(gc);
+      }
+    })();
+  </script>
+</body>
+</html>
