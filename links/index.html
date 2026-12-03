@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Automations & Hacks: links</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free AI toolkit, AI prompt packs and a free dark startpage from @ai.automations.hacks and The Night Shift Desk.">
+  <meta name="p:domain_verify" content="6f50d6c13fb81b317ff7c9dda2d3a770">
+  <style>
+    :root { --bg:#0b0b10; --panel:#15151d; --line:#262633; --text:#ecebf2; --muted:#a6a3b5; --accent:#38bdf8; --free:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(120% 60% at 50% 0%, #10243a 0%, var(--bg) 55%); background-color:var(--bg); color:var(--text);
+      font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh; }
+    .wrap { max-width:560px; margin:0 auto; padding:28px 16px 48px; }
+    header { text-align:center; margin-bottom:22px; }
+    .avatar { width:76px; height:76px; border-radius:50%; display:grid; place-items:center; margin:0 auto 10px;
+      background:radial-gradient(circle at 50% 40%, #1e3a5f, #0b1220); border:2px solid var(--accent); font-size:34px; }
+    h1 { font-size:1.35rem; margin:0; }
+    header p { color:var(--muted); margin:6px 0 0; font-size:.95rem; }
+    h2 { font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:26px 4px 10px; }
+    a.item { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text); background:var(--panel);
+      border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:10px; transition:border-color .15s, transform .15s; }
+    a.item:hover, a.item:focus-visible { border-color:var(--accent); transform:translateY(-1px); }
+    a.item:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+    a.item.main { background:linear-gradient(135deg, #0f2b45, #141a2b); border-color:#2b5a85; }
+    .txt { flex:1; min-width:0; }
+    .txt strong { display:block; font-size:1rem; }
+    .txt span { display:block; color:var(--muted); font-size:.86rem; }
+    .badge { flex:none; font-size:.75rem; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); }
+    .badge.free { border-color:var(--free); color:var(--free); }
+    footer { margin-top:30px; text-align:center; color:var(--muted); font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="true">⚡</div>
+      <h1>AI Automations &amp; Hacks</h1>
+      <p>Tools that save you hours, and a calm dark desk to use them on.</p>
+    </header>
+    <main id="lists"><p style="color:var(--muted);text-align:center">Loading…</p></main>
+    <footer>The Night Shift Desk · @ai.automations.hacks</footer>
+  </div>
+  <script>
+    (function () {
+      var GC_CODE = "nightshiftdesk";
+      var src = "instagram";
+      try { src = (new URLSearchParams(location.search).get("src") || "instagram").replace(/[^a-z0-9_-]/gi, "").slice(0, 20) || "instagram"; } catch (e) {}
+      function count(name) {
+        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+      }
+      function withUtm(url, id) {
+        if (url.indexOf("gumroad.com") === -1) return url + (url.indexOf("?") === -1 ? "?" : "&") + "src=" + src;
+        return url + (url.indexOf("?") === -1 ? "?" : "&") + "utm_source=" + src + "&utm_medium=bio&utm_campaign=links&utm_content=" + id;
+      }
+      function section(title, items, mainFirst) {
+        if (!items || !items.length) return "";
+        var h = "<h2>" + title + "</h2>";
+        items.forEach(function (it, i) {
+          var free = /free/i.test(it.badge || "");
+          h += '<a class="item' + (mainFirst && i === 0 ? " main" : "") + '" data-id="' + it.id + '" href="' + withUtm(it.url, it.id) + '"' +
+               (it.url.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + '>' +
+               '<div class="txt"><strong></strong><span></span></div><em class="badge' + (free ? " free" : "") + '"></em></a>';
+        });
+        return h;
+      }
+      fetch("links.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+        var box = document.getElementById("lists");
+        box.innerHTML = section("Free", d.free, true) + section("AI prompt packs", d.packs) + section("Dark desk", d.desk);
+        // Text goes in with textContent, never as HTML.
+        var all = [].concat(d.free || [], d.packs || [], d.desk || []);
+        box.querySelectorAll("a.item").forEach(function (a, i) {
+          var it = all[i];
+          a.querySelector("strong").textContent = it.title;
+          a.querySelector(".txt span").textContent = it.desc;
+          a.querySelector(".badge").textContent = it.badge || "";
+          a.addEventListener("click", function () { count("click-links-" + it.id); });
+        });
+      }).catch(function () {
+        document.getElementById("lists").innerHTML = '<a class="item main" href="../"><div class="txt"><strong>The Night Shift Desk</strong><span>Open the site</span></div></a>';
+      });
+      var gc = document.createElement("script");
+      gc.async = true;
+      gc.src = "https://gc.zgo.at/count.js";
+      gc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+      document.head.appendChild(gc);
+    })();
+  </script>
+</body>
+</html>

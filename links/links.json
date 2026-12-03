@@ -1,0 +1,16 @@
+{
+  "_note": "Link hub for the Instagram bio (@ai.automations.hacks), built 2026-12-01. The instagram-reels task appends each new prompt pack to 'packs' (newest first). Keep 'free' and 'desk' stable.",
+  "free": [
+    {"id": "toolkit", "title": "Free 2026 AI Productivity Toolkit", "desc": "5 AI tools and automations that save 10+ hours a week", "url": "https://thenightshiftdesk.gumroad.com/l/oxhjg", "badge": "Free"},
+    {"id": "startpage-lite", "title": "Free dark new-tab page", "desc": "A calm startpage with clock, tasks and a focus timer", "url": "../?from=links", "badge": "Free"},
+    {"id": "wallpapers", "title": "Night Shift wallpapers", "desc": "24 dark glow wallpapers for phone and desktop", "url": "https://thenightshiftdesk.gumroad.com/l/night-shift-wallpapers", "badge": "Free"}
+  ],
+  "packs": [
+    {"id": "gemini-notebook", "title": "Gemini Notebook Prompt Pack", "desc": "Copy-paste prompts to study and research with your own sources", "url": "https://thenightshiftdesk.gumroad.com/l/gemini-notebook-prompt-pack", "badge": "€5"},
+    {"id": "perplexity", "title": "Perplexity Research Prompt Pack", "desc": "40 prompts for fact-checking, learning fast and work research", "url": "https://thenightshiftdesk.gumroad.com/l/perplexity-prompt-pack", "badge": "€5"}
+  ],
+  "desk": [
+    {"id": "startpage", "title": "The Night Shift Desk startpage", "desc": "The full dark startpage in purple, teal and amber", "url": "../?from=links", "badge": "From €7"},
+    {"id": "gear", "title": "Get the dark desk look", "desc": "The lights and gear behind calm dark desk setups", "url": "../gear/?from=links", "badge": "Gear"}
+  ]
+}
