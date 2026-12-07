@@ -1,415 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>The Night Shift Desk: dark desk setups</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dark desk and PC setups for late nights, and The Night Shift Desk: a calm new-tab page for people who work or study at night.">
-  <meta name="p:domain_verify" content="6f50d6c13fb81b317ff7c9dda2d3a770">
-  <!-- gumroad.js opens the checkout overlay for .gumroad-button links (gumroad-embed.js only renders inline product embeds) -->
-  <script src="https://gumroad.com/js/gumroad.js" defer></script>
-  <style>
-    :root { --bg:#0b0b10; --panel:#15151d; --text:#ecebf2; --muted:#a6a3b5; --accent:#b79cff; --accent-ink:#17122b; --glow:#2a2140; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-    a { color:var(--accent); }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 16px; }
-    header { padding:28px 0 8px; display:flex; justify-content:space-between; align-items:center; }
-    header p { margin:0; letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; color:var(--muted); }
-    .product { display:grid; grid-template-columns:1.4fr 1fr; gap:32px; align-items:center; margin:24px 0 48px; padding:24px;
-      background:radial-gradient(120% 140% at 30% 0%, var(--glow) 0%, var(--panel) 55%); border:1px solid #262633; border-radius:20px; transition:background .3s ease; }
-    .product > * { min-width:0; }
-    h1 { font-size:clamp(1.8rem,3.4vw,2.6rem); line-height:1.15; margin:0 0 12px; }
-    .product p { color:var(--muted); margin:0 0 20px; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    .cta { display:inline-block; background:var(--accent); color:var(--accent-ink); font-weight:700; text-decoration:none;
-      padding:14px 28px; border-radius:999px; font-size:1.05rem; border:none; cursor:pointer; }
-    .cta:hover, .cta:focus-visible { filter:brightness(1.1); }
-    .cta:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-    .cta-ghost { display:inline-block; background:transparent; color:var(--text); border:1px solid #353548; font-weight:600;
-      padding:13px 20px; border-radius:999px; font-size:.95rem; cursor:pointer; text-decoration:none; }
-    .cta-ghost:hover { border-color:var(--accent); color:var(--accent); }
-    .sandbox { background:#0c0c12; border:1px solid #2a2a3a; border-radius:14px; padding:20px; min-height:300px;
-      display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 20px 50px rgba(0,0,0,.55); }
-    .sandbox-top { display:flex; justify-content:space-between; align-items:center; font-size:.8rem; color:var(--muted); }
-    .theme-dots { display:flex; gap:8px; }
-    .theme-dot { width:16px; height:16px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; }
-    .theme-dot.active { border-color:#fff; transform:scale(1.15); }
-    .sb-clock { font-size:clamp(2.4rem,4vw,3.4rem); font-weight:700; letter-spacing:-.02em; text-align:center; margin:14px 0 4px; font-variant-numeric:tabular-nums; }
-    .sb-greet { text-align:center; color:var(--muted); font-size:.9rem; margin-bottom:16px; }
-    .sb-timer-box { background:#14141e; border:1px solid #262635; border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .sb-timer-val { font-size:1.35rem; font-weight:600; font-variant-numeric:tabular-nums; color:var(--accent); }
-    .sb-btn { background:#232333; color:var(--text); border:1px solid #34344a; border-radius:8px; padding:6px 12px; font-size:.82rem; cursor:pointer; }
-    .sb-btn:hover { border-color:var(--accent); }
-    .sb-links { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
-    .sb-chip { font-size:.78rem; color:var(--muted); background:#161621; border:1px solid #242434; padding:5px 11px; border-radius:999px; }
-    .compat { font-size:.78rem; color:var(--muted); margin-top:10px; display:block; }
-    .lite-link { display:inline-block; margin-top:14px; font-size:.9rem; color:var(--accent); }
-    h2 { font-size:1.3rem; margin:0 0 16px; }
-    .showcase-grid { columns:4 240px; column-gap:16px; }
-    .showcase-card { break-inside:avoid; margin:0 0 16px; background:var(--panel); border:1px solid #262633; border-radius:14px; overflow:hidden; transition:transform .2s ease, border-color .2s ease; }
-    .showcase-card:hover { transform:translateY(-3px); border-color:var(--accent); }
-    .showcase-link { display:block; text-decoration:none; color:inherit; }
-    .showcase-card img { width:100%; height:auto; display:block; }
-    .showcase-card figcaption { padding:10px 14px; font-size:.82rem; color:var(--muted); border-top:1px solid #222230; background:#12121a; }
-    .showcase-card figcaption strong { display:block; color:var(--text); font-size:.88rem; margin-bottom:2px; }
-    footer { padding:32px 0 48px; color:var(--muted); font-size:.85rem; }
-    .product-card figcaption .buy-tag { display:block; font-style:normal; margin-top:6px; font-size:.75rem; color:var(--accent); letter-spacing:.04em; text-transform:uppercase; }
-    .free-card figcaption .buy-tag { display:block; font-style:normal; margin-top:6px; font-size:.75rem; color:var(--accent); letter-spacing:.04em; text-transform:uppercase; }
-    .product-link { display:block; text-decoration:none; color:inherit; }
-    .disclosure { font-size:.78rem; color:var(--muted); margin-top:4px; }
-    .look { margin:48px 0 0; }
-    .look p.lead { color:var(--muted); margin:-8px 0 16px; }
-    .look-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
-    .look-item { display:block; background:var(--panel); border:1px solid #262633; border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--text); }
-    .look-item:hover { border-color:var(--accent); }
-    .look-item strong { display:block; font-size:.95rem; margin-bottom:2px; }
-    .look-item span { font-size:.82rem; color:var(--muted); }
-    .look .disclosure { font-size:.78rem; color:var(--muted); margin-top:12px; }
-    @media (max-width:760px) { .product { grid-template-columns:1fr; padding:16px; gap:20px; } .showcase-grid { columns:2; column-gap:10px; } .showcase-card { margin-bottom:10px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Shift Desk: calm tools for people who work at night</title>
+<meta name="description" content="A free dark startpage for your browser, free AI prompts, wallpapers and a desk guide. Calm tools for people who work or study at night.">
+<meta name="theme-color" content="#0a0812">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0812;--panel:#14111f;--line:rgba(255,255,255,.12);--text:#efeaf8;--mute:#aaa4bf;--glow:#a98bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em}
+h1,h2{font-style:italic}
+.pill{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:.2rem;padding:.35rem;border-radius:999px;background:rgba(14,11,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);max-width:calc(100vw - 16px)}
+.pill a{padding:.45rem .95rem;border-radius:999px;text-decoration:none;font-size:.93rem;color:var(--mute);transition:background .2s,color .2s;white-space:nowrap}
+.pill a:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.scrollhero{position:relative;height:300vh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.pin .media{position:absolute;inset:-4%;will-change:transform}
+.pin video{width:100%;height:100%;object-fit:cover;display:block}
+.pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,18,.35),rgba(10,8,18,0) 30%,rgba(10,8,18,0) 55%,rgba(10,8,18,.75))}
+.card{position:absolute;left:clamp(1rem,5vw,4.5rem);bottom:clamp(1.2rem,7vh,4rem);z-index:3;max-width:min(560px,calc(100% - 2rem));padding:clamp(1.2rem,3vw,2rem);border-radius:22px;background:rgba(18,14,32,.42);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);transition:opacity .35s,transform .35s}
+.card h1,.card h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.card p{color:#d3cde6;margin:.9rem 0 0;max-width:40ch}
+.card .go{display:inline-flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--glow);color:#140d2c;margin-top:1.2rem;text-decoration:none;font-size:1.5rem;transition:transform .2s}
+.card .go:hover{transform:translateY(3px)}
+.card.b2{opacity:0;transform:translateY(24px);pointer-events:none}
+.pin[data-beat="2"] .card.b1{opacity:0;transform:translateY(-24px);pointer-events:none}
+.pin[data-beat="2"] .card.b2{opacity:1;transform:none;pointer-events:auto}
+.hint{position:absolute;right:clamp(1rem,5vw,4.5rem);bottom:clamp(1.4rem,7vh,4rem);z-index:3;color:#d3cde6;font-size:.9rem;writing-mode:vertical-rl;opacity:.8}
+main section{padding:clamp(3.5rem,9vw,7rem) 0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+h2.big{font-size:clamp(2.3rem,5.4vw,4rem);max-width:16ch}
+.sub{color:var(--mute);max-width:50ch;margin:.9rem 0 1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.2rem}
+.chips button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;transition:background .2s,border-color .2s}
+.chips button:hover{border-color:var(--glow)}
+.chips button[aria-pressed="true"]{background:var(--glow);color:#140d2c;border-color:var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.8rem)}
+.item{grid-column:span 4;perspective:1100px}
+.item.wide{grid-column:span 8}
+.item[hidden]{display:none}
+.tilt{transform-style:preserve-3d;will-change:transform;backface-visibility:hidden;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);height:100%;display:flex;flex-direction:column}
+.tilt img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.tilt .txt{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.tilt h3{font-size:1.7rem}
+.tilt p{margin:0;color:var(--mute);font-size:.98rem}
+.tilt .row{margin-top:auto;padding-top:.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hook{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--glow);margin:.1rem 0 .15rem}.item.gi{grid-column:span 3}.item.gi .tilt img{aspect-ratio:4/5}.tag{font-size:.85rem;color:var(--mute)}
+.get{font-weight:600;text-decoration:none;color:var(--text);border-bottom:2px solid var(--glow);padding-bottom:2px;white-space:nowrap}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:12px;background:var(--glow);color:#140d2c;font-weight:600;text-decoration:none}
+.prompt{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(1.1rem,3vw,1.8rem)}
+.prompt .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.prompt .tabs button{font:inherit;font-size:.93rem;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:10px;padding:.4rem .8rem;cursor:pointer}
+.prompt .tabs button[aria-selected="true"]{color:var(--text);border-color:var(--glow);background:rgba(169,139,255,.12)}
+.prompt pre{white-space:pre-wrap;margin:0 0 1rem;font:400 .98rem/1.6 ui-monospace,Consolas,monospace;color:#dcd6ee;min-height:7.5rem}
+.prompt .bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.prompt .bar span{color:var(--mute);font-size:.92rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.photo{perspective:1200px}.photo .tilt img{aspect-ratio:16/10;object-fit:contain;background:#0d0b16}
+.price{font-family:"Instrument Serif",serif;font-size:2.6rem;margin-right:1rem;vertical-align:middle}
+.bgsec{position:relative;overflow:hidden}.bgsec>.wrap{position:relative;z-index:1}.bg{position:absolute;left:0;right:0;top:-12%;bottom:-12%;background-size:cover;background-position:center;will-change:transform;z-index:0}.bgsec::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0,rgba(10,8,18,.5) 16%,rgba(10,8,18,.4) 84%,var(--ink) 100%)}#startpage::after,#prompts::after{background:linear-gradient(180deg,var(--ink) 0,rgba(10,8,18,.74) 16%,rgba(10,8,18,.7) 84%,var(--ink) 100%)}#last{text-align:left}#last h2{max-width:14ch}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
+footer a{margin-right:1.2rem}
+@media (max-width:860px){.item,.item.wide{grid-column:span 12}.item.gi{grid-column:span 6}.split{grid-template-columns:1fr}.hint{display:none}.pill a{padding:.4rem .6rem;font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.scrollhero{height:100svh}}
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <p>The Night Shift Desk</p>
-    </header>
-
-    <section class="product" aria-labelledby="product-title">
-      <div class="sandbox" aria-label="Interactive live demo of The Night Shift Desk">
-        <div class="sandbox-top">
-          <span>LIVE INTERACTIVE DEMO</span>
-          <div class="theme-dots" role="group" aria-label="Theme selector">
-            <button class="theme-dot active" style="background:#b79cff" data-accent="#b79cff" data-glow="#2a2140" title="Purple Glow" aria-label="Purple theme"></button>
-            <button class="theme-dot" style="background:#5eead4" data-accent="#5eead4" data-glow="#133136" title="Teal Glow" aria-label="Teal theme"></button>
-            <button class="theme-dot" style="background:#fbbf24" data-accent="#fbbf24" data-glow="#382914" title="Amber Glow" aria-label="Amber theme"></button>
-          </div>
-        </div>
-        <div>
-          <div class="sb-clock" id="sbClock">23:42</div>
-          <div class="sb-greet">Quiet hours. Zero distractions.</div>
-          <div class="sb-timer-box">
-            <div>
-              <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Focus Timer</div>
-              <div class="sb-timer-val" id="sbTimer">25:00</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="sb-btn" id="sbStart">Start</button>
-              <button class="sb-btn" id="sbReset">Reset</button>
-            </div>
-          </div>
-        </div>
-        <div class="sb-links">
-          <span class="sb-chip">Chrome</span>
-          <span class="sb-chip">Firefox</span>
-          <span class="sb-chip">Edge</span>
-          <span class="sb-chip">Works Offline</span>
-        </div>
-      </div>
-
-      <div>
-        <h1 id="product-title">Turn every new tab into a calm dark workspace</h1>
-        <p>Test the live clock, focus timer, and 3 ambient themes on the left. Instant download — delivered to your email for your desktop browser.</p>
-        <div class="cta-row">
-          <a class="cta" id="ctaMain" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=hero">Get Startpage — €7</a>
-          <button class="cta-ghost" id="sendToPcBtn" type="button">Send to my PC</button>
-          <a class="gumroad-button" id="gumroadHidden" href="https://thenightshiftdesk.gumroad.com/l/night-startpage" data-gumroad-single-product="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" tabindex="-1" aria-hidden="true">Buy</a>
-        </div>
-        <a class="lite-link" id="liteLink" href="https://thenightshiftdesk.gumroad.com/l/night-startpage-lite?utm_source=site&amp;utm_medium=web&amp;utm_campaign=lite">Not sure yet? Try the free Lite version</a>
-        <span class="compat">Compatible with Chrome, Edge, Brave &amp; Firefox • Apple Pay / Card</span>
-      </div>
-    </section>
-
-    <h2>The startpage and the desk around it</h2>
-    <div class="showcase-grid">
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/01-onscreen-blue-desk-teal.png" alt="On-Screen Setup • Teal Glow — Live startpage running on a dark dual-screen desk" loading="lazy">
-          <figcaption><strong>On-Screen Setup • Teal Glow</strong>Live startpage running on a dark dual-screen desk</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/02-onscreen-teal-ultrawide.png" alt="Ultrawide Desk • Teal Theme — Full-width calm workspace without clutter" loading="lazy">
-          <figcaption><strong>Ultrawide Desk • Teal Theme</strong>Full-width calm workspace without clutter</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card free-card">
-        <a class="showcase-link free-link" href="https://thenightshiftdesk.gumroad.com/l/night-shift-wallpapers?utm_source=site&amp;utm_medium=web&amp;utm_campaign=freewallpapers">
-          <img src="free/free-wallpapers-trio.jpg" alt="Night Shift wallpapers: 24 dark glow wallpapers for phone and desktop" loading="lazy" width="600" height="900">
-          <figcaption><strong>Night Shift wallpapers</strong>24 dark glow wallpapers for phone and desktop<em class="buy-tag">Free download</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B08DKQ3JG1" data-q="monitor light bar" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/light-bar.jpg" alt="Monitor light bar in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Monitor light bar</strong>Quntis light bar: soft light, no screen glare<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/03-slice-focus-timer.png" alt="Focus Timer Slice — Built-in Pomodoro countdown for late-night deep work" loading="lazy">
-          <figcaption><strong>Focus Timer Slice</strong>Built-in Pomodoro countdown for late-night deep work</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/04-slice-links-tasks.png" alt="Quick Links &amp; Tonight's Tasks — Keyboard-friendly shortcuts and minimal task list" loading="lazy">
-          <figcaption><strong>Quick Links &amp; Tonight's Tasks</strong>Keyboard-friendly shortcuts and minimal task list</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B0991Q94KP" data-q="led strip lights for desk" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/led-strip.jpg" alt="LED strip lights in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>LED strip lights</strong>Govee RGBIC strip for the glow behind the desk<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/05-slice-three-themes.png" alt="Three Soft Glow Themes — Switch between Purple, Teal, and Amber in one click" loading="lazy">
-          <figcaption><strong>Three Soft Glow Themes</strong>Switch between Purple, Teal, and Amber in one click</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/06-slice-settings.png" alt="Custom Settings Panel — Personalize greeting, clock format, search engine &amp; glow" loading="lazy">
-          <figcaption><strong>Custom Settings Panel</strong>Personalize greeting, clock format, search engine &amp; glow</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B0C277LF46" data-q="dimmable desk lamp warm light" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/desk-lamp.jpg" alt="Warm desk lamp in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Warm desk lamp</strong>Honeywell dimmable lamp for late hours<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card free-card">
-        <a class="showcase-link free-link" href="https://thenightshiftdesk.gumroad.com/l/night-shift-browser-theme?utm_source=site&amp;utm_medium=web&amp;utm_campaign=freetheme">
-          <img src="free/free-theme-purple.jpg" alt="Night Shift browser theme: Purple, teal and amber for Chrome, Edge and Brave" loading="lazy" width="600" height="900">
-          <figcaption><strong>Night Shift browser theme</strong>Purple, teal and amber for Chrome, Edge and Brave<em class="buy-tag">Free download</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/07-view-purple-1080p.png" alt="Purple Glow • Full View — Default calm night-shift dashboard layout" loading="lazy">
-          <figcaption><strong>Purple Glow • Full View</strong>Default calm night-shift dashboard layout</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/08-view-teal-1080p.png" alt="Teal Glow • Full View — Cool midnight teal accent for dark rooms" loading="lazy">
-          <figcaption><strong>Teal Glow • Full View</strong>Cool midnight teal accent for dark rooms</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B07T5SY43L" data-q="monitor arm desk mount" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/monitor-arm.jpg" alt="Monitor arm in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Monitor arm</strong>HUANUO dual arm: floating screens, clean desk<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/09-view-amber-1080p.png" alt="Amber Glow • Full View — Warm low-blue-light aesthetic for late hours" loading="lazy">
-          <figcaption><strong>Amber Glow • Full View</strong>Warm low-blue-light aesthetic for late hours</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/10-slice-settings-teal.png" alt="Theme &amp; Layout Controls — Instant offline configuration stored locally" loading="lazy">
-          <figcaption><strong>Theme &amp; Layout Controls</strong>Instant offline configuration stored locally</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B082F5ZLS5" data-q="large black desk mat" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/desk-mat.jpg" alt="Black desk mat in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Black desk mat</strong>Aothia desk pad, the dark base of the setup<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/11-slice-links-edit-purple.png" alt="Editable Quick Links — Add, reorder, or customize your daily sites" loading="lazy">
-          <figcaption><strong>Editable Quick Links</strong>Add, reorder, or customize your daily sites</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card free-card">
-        <a class="showcase-link free-link" href="https://thenightshiftdesk.gumroad.com/l/calm-dark-desk-guide?utm_source=site&amp;utm_medium=web&amp;utm_campaign=freeguide">
-          <img src="free/free-guide-checklist.jpg" alt="Build a calm dark desk: Light, layout and a 15-minute evening reset (PDF)" loading="lazy" width="600" height="900">
-          <figcaption><strong>Build a calm dark desk</strong>Light, layout and a 15-minute evening reset (PDF)<em class="buy-tag">Free download</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/12-slice-timer-done-amber.png" alt="Session Complete State — Calm visual cue when your focus block finishes" loading="lazy">
-          <figcaption><strong>Session Complete State</strong>Calm visual cue when your focus block finishes</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B0D14N2QZF" data-q="mechanical keyboard backlit" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/keyboard.jpg" alt="Backlit keyboard in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Backlit keyboard</strong>AULA F75 Pro, glowing keys for a dark room<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/13-view-laptop-purple.png" alt="Compact Laptop View — Scales cleanly from 13-inch laptops to ultrawides" loading="lazy">
-          <figcaption><strong>Compact Laptop View</strong>Scales cleanly from 13-inch laptops to ultrawides</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/14-pin-purple.png" alt="Vertical Preview • Purple — Mobile &amp; desktop startpage preview" loading="lazy">
-          <figcaption><strong>Vertical Preview • Purple</strong>Mobile &amp; desktop startpage preview</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B09B7NQT2K" data-q="smart led light bulbs color" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/smart-bulbs.jpg" alt="Color smart bulbs in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Color smart bulbs</strong>Govee bulbs for purple, teal or amber glow<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/15-pin-teal.png" alt="Vertical Preview • Teal — Minimal clock, search &amp; focus dashboard" loading="lazy">
-          <figcaption><strong>Vertical Preview • Teal</strong>Minimal clock, search &amp; focus dashboard</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card">
-        <a class="showcase-link" href="https://thenightshiftdesk.gumroad.com/l/night-startpage?utm_source=site&amp;utm_medium=web&amp;utm_campaign=showcase">
-          <img src="showcase/16-pin-amber.png" alt="Vertical Preview • Amber — Warm night-mode browser startpage" loading="lazy">
-          <figcaption><strong>Vertical Preview • Amber</strong>Warm night-mode browser startpage</figcaption>
-        </a>
-      </figure>
-      <figure class="showcase-card product-card" hidden>
-        <a class="product-link" data-asin="B0BZ3GHM8N" data-q="cable management tray under desk" href="#" rel="sponsored noopener" target="_blank">
-          <img src="look/cable-tray.jpg" alt="Cable tray in a dark desk setup" loading="lazy" width="600" height="900">
-          <figcaption><strong>Cable tray</strong>Metal mesh tray that hides the cables<em class="buy-tag">View on Amazon</em></figcaption>
-        </a>
-      </figure>
-    </div>
-    <p class="disclosure" id="lookDisclosure" hidden>Gear photos show the kind of item in real dark setups, not the exact product. As an Amazon Associate I earn from qualifying purchases. Gear links go to Amazon.com.</p>
-
-    <footer>Setup previews for The Night Shift Desk • The startpage works offline, with no accounts and no tracking.</footer>
+<body><nav class="pill" aria-label="Sections"><a href="#top">Home</a><a href="#products">Shop</a><a href="#prompts">Free prompts</a><a href="#startpage">Startpage</a><a href="#gear">Gear</a></nav>
+<div class="scrollhero" id="top">
+ <div class="pin" id="pin" data-beat="1">
+  <div class="media" id="media"><video id="vid" src="media/hero.mp4" poster="media/hero.jpg" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="card b1">
+   <h1>Calm tools for people who work at night.</h1>
+   <p>A free dark startpage for your browser, free AI prompts and wallpapers. Everything on one shelf.</p>
+   <a class="go" href="#products" aria-label="See the tools" data-ev="hero-go">&#8595;</a>
   </div>
+  <div class="card b2">
+   <h2>Start free. Pay only if you want more.</h2>
+   <p>Four free downloads and a prompt you can copy right now. The full startpage is 7 euro.</p>
+   <a class="go" href="#prompts" aria-label="Try a free prompt" data-ev="hero-go2">&#8595;</a>
+  </div>
+  <span class="hint">Scroll</span>
+ </div>
+</div>
+<main>
+ <section id="products" class="bgsec"><div class="bg" style="background-image:url(media/bg-teal.jpg)"></div><div class="wrap">
+  <h2 class="big">Pick what you need</h2>
+  <p class="sub">Tap one to see only those tools.</p>
+  <div class="chips" role="group" aria-label="Filter">
+   <button type="button" data-f="all" aria-pressed="true">Everything</button>
+   <button type="button" data-f="focus" aria-pressed="false">Focus in my browser</button>
+   <button type="button" data-f="ai" aria-pressed="false">AI prompts</button>
+   <button type="button" data-f="look" aria-pressed="false">Make it look good</button>
+  </div>
+  <div class="grid">
+   <div class="item wide" data-t="focus look"><div class="tilt"><img src="img/the-night-shift-desk.png" alt="The Night Shift Desk startpage on a dark desk" loading="lazy"><div class="txt"><h3>Night Shift startpage</h3><span class="hook">Your new tab, but calm. Set up in one minute.</span><p>A calm new-tab page for Chrome, Edge, Brave and Firefox, with a clock, tasks and a focus timer.</p><div class="row"><span class="tag">Free Lite, or the full version for 7 euro</span><a class="get" data-ev="p-lite" data-gr="night-startpage-lite" href="https://thenightshiftdesk.gumroad.com/l/night-startpage-lite">Get it free</a></div></div></div></div>
+   <div class="item" data-t="look"><div class="tilt"><img src="free/free-wallpapers-trio.jpg" alt="Three dark glow wallpapers" loading="lazy"><div class="txt"><h3>Night Shift wallpapers</h3><span class="hook">Pick one for your lock screen tonight.</span><p>24 dark glow wallpapers for phone and desktop.</p><div class="row"><span class="tag">Free</span><a class="get" data-ev="p-wall" data-gr="night-shift-wallpapers" href="https://thenightshiftdesk.gumroad.com/l/night-shift-wallpapers">Download</a></div></div></div></div>
+   <div class="item" data-t="look focus"><div class="tilt"><img src="media/theme-preview.jpg" alt="A browser window using the dark purple theme with the startpage" loading="lazy"><div class="txt"><h3>Dark browser theme</h3><span class="hook">Make your browser match your desk.</span><p>Colours for Chrome, Edge and Brave that match the startpage.</p><div class="row"><span class="tag">Free</span><a class="get" data-ev="p-theme" data-gr="night-shift-browser-theme" href="https://thenightshiftdesk.gumroad.com/l/night-shift-browser-theme">Download</a></div></div></div></div>
+   <div class="item" data-t="look focus"><div class="tilt"><img src="free/free-guide-checklist.jpg" alt="Dark desk checklist" loading="lazy"><div class="txt"><h3>Calm dark desk guide</h3><span class="hook">Five minutes. Fix your desk light tonight.</span><p>A short checklist for light, colour and layout.</p><div class="row"><span class="tag">Free</span><a class="get" data-ev="p-guide" data-gr="calm-dark-desk-guide" href="https://thenightshiftdesk.gumroad.com/l/calm-dark-desk-guide">Download</a></div></div></div></div>
+   <div class="item" data-t="ai"><div class="tilt"><img src="media/prod-packs.jpg" alt="Code and prompts on a laptop screen" loading="lazy"><div class="txt"><h3>AI prompt packs</h3><span class="hook">Try one prompt free, just below.</span><p>Gemini Notebook and Perplexity prompt packs for research and daily work.</p><div class="row"><span class="tag">5 euro each</span><a class="get" data-ev="p-packs" href="/dark-pc-setups/links/">See the packs</a></div></div></div></div>
+   <div class="item" data-t="ai"><div class="tilt"><img src="media/prod-toolkit.jpg" alt="Dark screens with code and automations" loading="lazy"><div class="txt"><h3>Free AI toolkit</h3><span class="hook">Find the one tool that saves you an hour.</span><p>Five AI tools and automations that save time every week.</p><div class="row"><span class="tag">Free</span><a class="get" data-ev="p-toolkit" href="/dark-pc-setups/links/">Get the toolkit</a></div></div></div></div>
+   <div class="item wide" data-t="look"><div class="tilt"><img src="media/desk-teal.jpg" alt="A dark desk lit in teal with two monitors" loading="lazy"><div class="txt"><h3>The gear behind the setups</h3><span class="hook">See what is on the desk in this photo.</span><p>Lights, monitor arms and keyboards we like for a dark desk.</p><div class="row"><span class="tag">Some links are affiliate links</span><a class="get" data-ev="p-gear" href="#gear">See the gear</a></div></div></div></div>
+  </div>
+ </div></section>
+ <section id="gear"><div class="wrap"><h2 class="big">Gear for a dark desk</h2><p class="sub">The things we use or like in dark setups. The photos show the kind of item, not always the exact product.</p><div class="grid">
+   <div class="item gi"><div class="tilt"><img src="look/light-bar.jpg" alt="Monitor light bar in a dark desk setup" loading="lazy"><div class="txt"><h3>Monitor light bar</h3><span class="hook">Light for the desk, not the screen.</span><p>Quntis light bar: soft light, no screen glare</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B08DKQ3JG1" data-q="monitor light bar" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/led-strip.jpg" alt="LED strip lights in a dark desk setup" loading="lazy"><div class="txt"><h3>LED strip lights</h3><span class="hook">The glow behind your monitor.</span><p>Govee RGBIC strip for the glow behind the desk</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B0991Q94KP" data-q="led strip lights for desk" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/desk-lamp.jpg" alt="Warm desk lamp in a dark desk setup" loading="lazy"><div class="txt"><h3>Warm desk lamp</h3><span class="hook">Warm light for late hours.</span><p>Honeywell dimmable lamp for late hours</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B0C277LF46" data-q="dimmable desk lamp warm light" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/monitor-arm.jpg" alt="Monitor arm in a dark desk setup" loading="lazy"><div class="txt"><h3>Monitor arm</h3><span class="hook">Frees the desk, floats the screens.</span><p>HUANUO dual arm: floating screens, clean desk</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B07T5SY43L" data-q="monitor arm desk mount" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/desk-mat.jpg" alt="Black desk mat in a dark desk setup" loading="lazy"><div class="txt"><h3>Black desk mat</h3><span class="hook">The dark base of the setup.</span><p>Aothia desk pad, the dark base of the setup</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B082F5ZLS5" data-q="large black desk mat" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/keyboard.jpg" alt="Backlit keyboard in a dark desk setup" loading="lazy"><div class="txt"><h3>Backlit keyboard</h3><span class="hook">Glowing keys for a dark room.</span><p>AULA F75 Pro, glowing keys for a dark room</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B0D14N2QZF" data-q="mechanical keyboard backlit" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/smart-bulbs.jpg" alt="Color smart bulbs in a dark desk setup" loading="lazy"><div class="txt"><h3>Color smart bulbs</h3><span class="hook">Pick purple, teal or amber.</span><p>Govee bulbs for purple, teal or amber glow</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B09B7NQT2K" data-q="smart led light bulbs color" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div>
+   <div class="item gi"><div class="tilt"><img src="look/cable-tray.jpg" alt="Cable tray in a dark desk setup" loading="lazy"><div class="txt"><h3>Cable tray</h3><span class="hook">Hide the cables in one move.</span><p>Metal mesh tray that hides the cables</p><div class="row"><span class="tag">On Amazon</span><a class="get product-link" data-asin="B0BZ3GHM8N" data-q="cable management tray under desk" href="#" rel="sponsored noopener" target="_blank">View it</a></div></div></div></div></div><p class="sub" style="margin-top:1.6rem;font-size:.9rem">As an Amazon Associate we earn from qualifying purchases. Links go to Amazon.com and cost you nothing extra.</p></div></section>
+ <section id="prompts" class="bgsec"><div class="bg" style="background-image:url(media/bg-code.jpg)"></div><div class="wrap split">
+  <div>
+   <h2 class="big">Try a prompt right now</h2>
+   <p class="sub">Pick one, copy it, paste it into Gemini, Perplexity or any AI chat. No sign-up.</p>
+   <a class="btn" data-ev="prompts-more" href="/dark-pc-setups/links/">Get the full packs</a>
+  </div>
+  <div class="prompt">
+   <div class="tabs" role="tablist" aria-label="Free prompts">
+    <button role="tab" aria-selected="true" data-i="0">Plan my week</button>
+    <button role="tab" aria-selected="false" data-i="1">Research a topic</button>
+    <button role="tab" aria-selected="false" data-i="2">Write a reply</button>
+   </div>
+   <pre id="ptxt" aria-live="polite"></pre>
+   <div class="bar"><button class="btn" type="button" id="pcopy" data-ev="prompt-copy" style="border:0;cursor:pointer;font:inherit;font-weight:600">Copy prompt</button><span id="pmsg" role="status"></span></div>
+  </div>
+ </div></section>
+ <section id="startpage" class="bgsec"><div class="bg" style="background-image:url(media/bg-clock.jpg)"></div><div class="wrap split">
+  <div class="photo"><div class="tilt"><img src="img/the-night-shift-desk.png" alt="Full startpage with three glow themes" loading="lazy"></div></div>
+  <div>
+   <h2 class="big">The full startpage</h2>
+   <p class="sub">Three glow themes (purple, teal, amber), clock, tasks and a focus timer. Everything works offline. Instant download after payment.</p>
+   <p><span class="price">7 euro</span><a class="btn" data-ev="buy-startpage" data-gr="night-startpage" href="https://thenightshiftdesk.gumroad.com/l/night-startpage">Buy the startpage</a></p>
+  </div>
+ </div></section>
+<section id="last" class="bgsec"><div class="bg" style="background-image:url(media/bg-rig.jpg)"></div><div class="wrap"><h2 class="big">Start with the free startpage.</h2><p class="sub">Install it in a minute. If you like it, the full version is 7 euro.</p><a class="btn" data-ev="last-free" data-gr="night-startpage-lite" href="https://thenightshiftdesk.gumroad.com/l/night-startpage-lite">Get the free startpage</a></div></section>
+</main>
+<footer><div class="wrap"><a href="/dark-pc-setups/privacy.html">Privacy</a><a href="/dark-pc-setups/startpage-privacy.html">Startpage privacy</a><span>Photos from Pixabay. Some gear links are affiliate links and cost you nothing extra.</span></div></footer><script>
+(function(){
+ var GC_CODE="nightshiftdesk",pin="",ref="";
+ try{var q=new URLSearchParams(location.search);pin=(q.get("pin")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);ref=(q.get("ref")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);}catch(e){}
+ function ev(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true});}catch(e){}}
+ if(GC_CODE){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://"+GC_CODE+".goatcounter.com/count");document.head.appendChild(g);}
+ document.querySelectorAll("a[data-gr]").forEach(function(a){var u=new URL(a.href);u.searchParams.set("utm_source","site");u.searchParams.set("utm_medium","web");u.searchParams.set("utm_campaign",a.getAttribute("data-ev")||"v3");if(pin||ref)u.searchParams.set("utm_content",pin||ref);a.href=u.toString();});
+ document.querySelectorAll("[data-ev]").forEach(function(a){a.addEventListener("click",function(){ev("v3-"+a.getAttribute("data-ev"));});});
+ if(pin||ref)ev("v3-arrive-"+(pin||ref));
 
-  <script>
-    (function () {
-      // GoatCounter (free, cookieless page + click counts). Stays off until GC_CODE is set to the GoatCounter site code.
-      var GC_CODE = "nightshiftdesk";
-      // Amazon Associates tracking ID for amazon.com (e.g. "nightshiftdesk-20"). Empty = the "Get the look" block stays hidden.
-      var AMAZON_TAG = "deskaftershif-20";
-      if (/^[a-z0-9-]+-2\d$/i.test(AMAZON_TAG)) {
-        document.querySelectorAll(".product-link").forEach(function (a) {
-          var asin = a.getAttribute("data-asin");
-          a.href = asin ? "https://www.amazon.com/dp/" + asin + "?tag=" + AMAZON_TAG
-                        : "https://www.amazon.com/s?k=" + encodeURIComponent(a.getAttribute("data-q")) + "&tag=" + AMAZON_TAG;
-          a.addEventListener("click", function () {
-            try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "click-amazon-" + a.getAttribute("data-q").replace(/\s+/g, "-"), event: true }); } catch (e) {}
-          });
-          a.closest(".product-card").hidden = false;
-        });
-        document.getElementById("lookDisclosure").hidden = false;
-      }
-      if (GC_CODE) {
-        var gc = document.createElement("script");
-        gc.async = true;
-        gc.src = "https://gc.zgo.at/count.js";
-        gc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
-        document.head.appendChild(gc);
-      }
-      function countEvent(name) {
-        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
-      }
-
-      // The pin a visitor came from (?pin=...) rides along to Gumroad as utm_content, so sales show which pin sold.
-      var pin = "";
-      try { pin = (new URLSearchParams(window.location.search).get("pin") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40); } catch (e) {}
-      function withPin(href) {
-        if (!pin) return href;
-        try { var u = new URL(href); u.searchParams.set("utm_content", pin); return u.toString(); } catch (e) { return href; }
-      }
-
-      // Every buy link opens the Gumroad overlay through one hidden .gumroad-button link (gumroad.js restyles visible ones),
-      // carrying the clicked link's UTM tags. If gumroad.js did not load, the link opens Gumroad normally.
-      function openCheckout(e) {
-        var href = withPin(this.href);
-        var campaign = (this.href.match(/utm_campaign=([a-z]+)/) || [])[1] || "buy";
-        countEvent("click-buy-" + campaign);
-        var gh = document.getElementById("gumroadHidden");
-        // gumroad.js exposes no global; once it has bound the link it adds a .logo-full span to it.
-        if (gh && gh.querySelector(".logo-full")) {
-          e.preventDefault();
-          gh.href = href;
-          gh.click();
-        } else {
-          this.href = href;
-        }
-      }
-      var ctaMain = document.getElementById("ctaMain");
-      if (ctaMain) ctaMain.addEventListener("click", openCheckout);
-      var liteLink = document.getElementById("liteLink");
-      if (liteLink) liteLink.addEventListener("click", openCheckout);
-      document.querySelectorAll(".showcase-link").forEach(function (a) {
-        a.addEventListener("click", openCheckout);
-      });
-
-      function updateClock() {
-        var d = new Date();
-        var hh = String(d.getHours()).padStart(2, "0");
-        var mm = String(d.getMinutes()).padStart(2, "0");
-        var el = document.getElementById("sbClock");
-        if (el) el.textContent = hh + ":" + mm;
-      }
-      updateClock();
-      setInterval(updateClock, 15000);
-
-      var seconds = 1500, timerId = null;
-      var timerEl = document.getElementById("sbTimer");
-      var startBtn = document.getElementById("sbStart");
-      var resetBtn = document.getElementById("sbReset");
-      function renderTimer() {
-        var m = String(Math.floor(seconds / 60)).padStart(2, "0");
-        var s = String(seconds % 60).padStart(2, "0");
-        if (timerEl) timerEl.textContent = m + ":" + s;
-      }
-      if (startBtn) {
-        startBtn.addEventListener("click", function () {
-          if (timerId) { clearInterval(timerId); timerId = null; startBtn.textContent = "Start"; }
-          else {
-            startBtn.textContent = "Pause";
-            timerId = setInterval(function () { if (seconds > 0) { seconds--; renderTimer(); } }, 1000);
-          }
-        });
-      }
-      if (resetBtn) {
-        resetBtn.addEventListener("click", function () {
-          if (timerId) { clearInterval(timerId); timerId = null; if (startBtn) startBtn.textContent = "Start"; }
-          seconds = 1500; renderTimer();
-        });
-      }
-
-      document.querySelectorAll(".theme-dot").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".theme-dot").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          document.documentElement.style.setProperty("--accent", btn.dataset.accent);
-          document.documentElement.style.setProperty("--glow", btn.dataset.glow);
-        });
-      });
-
-      var sendBtn = document.getElementById("sendToPcBtn");
-      if (sendBtn) {
-        sendBtn.addEventListener("click", function () {
-          var shareUrl = window.location.origin + window.location.pathname;
-          if (navigator.share) {
-            navigator.share({ title: "The Night Shift Desk", text: "Dark browser startpage for my desktop:", url: shareUrl }).catch(function () {});
-          } else if (navigator.clipboard) {
-            navigator.clipboard.writeText(shareUrl).then(function () {
-              sendBtn.textContent = "Link copied!";
-              setTimeout(function () { sendBtn.textContent = "Send to my PC"; }, 2000);
-            });
-          }
-        });
-      }
-    })();
-  </script>
+ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var hero=document.getElementById("top"),pinEl=document.getElementById("pin"),vid=document.getElementById("vid"),media=document.getElementById("media");
+ var mx=0,my=0,p=0,target=0,ready=false;
+ vid.addEventListener("loadedmetadata",function(){ready=true;vid.pause();});
+ addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ var tilts=[].slice.call(document.querySelectorAll(".tilt")),bgs=[].slice.call(document.querySelectorAll(".bgsec"));tilts.forEach(function(t){var s=t._s={hx:0,hy:0,hov:0,rx:0,ry:0},c=t.parentElement;c.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=c.getBoundingClientRect();s.hx=(e.clientX-r.left)/r.width-.5;s.hy=(e.clientY-r.top)/r.height-.5;s.hov=1;});c.addEventListener("pointerleave",function(){s.hov=0;});});
+ function frame(){
+  var h=hero.offsetHeight-innerHeight,y=Math.min(Math.max(-hero.getBoundingClientRect().top,0),h);
+  target=h>0?y/h:0;p+=(target-p)*(reduce?1:.14);
+  if(ready&&vid.duration&&!reduce){var tt=p*(vid.duration-.05);if(Math.abs(vid.currentTime-tt)>.02)vid.currentTime=tt;}
+  media.style.transform="translate3d("+(-mx*26).toFixed(1)+"px,"+(-my*18).toFixed(1)+"px,0) scale("+(1+p*.012).toFixed(3)+")";
+  pinEl.setAttribute("data-beat",p>.5?"2":"1");
+  var vh=innerHeight;
+  tilts.forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;var s=t._s,c=(r.top+r.height/2-vh/2)/vh,tx=Math.max(-1,Math.min(1,c))*-7+s.hov*s.hy*-9,ty=s.hov*s.hx*10;s.rx+=(tx-s.rx)*.1;s.ry+=(ty-s.ry)*.1;t.style.transform="rotateX("+s.rx.toFixed(2)+"deg) rotateY("+s.ry.toFixed(2)+"deg)";});bgs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;s.firstElementChild.style.transform="translate3d(0,"+(r.top*-.12).toFixed(1)+"px,0)";});
+  requestAnimationFrame(frame);
+ }
+ if(!reduce)requestAnimationFrame(frame);
+ var items=[].slice.call(document.querySelectorAll(".item"));
+ document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".chips button").forEach(function(o){o.setAttribute("aria-pressed",o===b);});var f=b.dataset.f;items.forEach(function(i){i.hidden=!(f==="all"||i.dataset.t.split(" ").indexOf(f)>-1);});ev("v3-filter-"+f);});});
+ var P=["You are my planning assistant. Here is my week: [paste your tasks, fixed commitments and deadlines].\nBuild a realistic plan with 3 priorities per day, time blocks of 25 to 50 minutes, and 1 free evening. Tell me what to drop if the week is too full.","Research [topic] for me. Give a 5-line summary first.\nThen list the 5 most reliable sources with the date of each, the main points they agree on, and where they disagree. Mark anything you are not sure about.","Here is a message I received: [paste message].\nWrite a polite, short reply that says [what you want to say]. Give me two versions: one friendly, one formal. Keep each under 90 words."];
+ var tx=document.getElementById("ptxt"),tabs=[].slice.call(document.querySelectorAll(".prompt .tabs button")),cur=0;
+ function show(i){cur=i;tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===i);});tx.textContent=P[i];document.getElementById("pmsg").textContent="";}
+ tabs.forEach(function(t,k){t.addEventListener("click",function(){show(k);ev("v3-prompt-tab-"+k);});});show(0);
+ document.getElementById("pcopy").addEventListener("click",function(){var m=document.getElementById("pmsg");function ok(){m.textContent="Copied. Paste it into your AI chat.";}function no(){m.textContent="Select the text above and copy it.";}try{navigator.clipboard.writeText(P[cur]).then(ok,no);}catch(e){no();}});
+})();
+</script>
+<script>(function(){var TAG="deskaftershif-20";var sec=document.getElementById("gear");if(!/^[a-z0-9-]+-2\d$/i.test(TAG)){sec.hidden=true;return;}document.querySelectorAll(".product-link").forEach(function(a){a.href="https://www.amazon.com/dp/"+a.getAttribute("data-asin")+"?tag="+TAG;a.addEventListener("click",function(){try{if(window.goatcounter&&window.goatcounter.count){var n="click-amazon-"+a.getAttribute("data-q").replace(/\s+/g,"-");window.goatcounter.count({path:n,title:n,event:true});}}catch(e){}});});})();</script>
 </body>
 </html>
