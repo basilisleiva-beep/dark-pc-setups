@@ -18,10 +18,10 @@ h1,h2{font-style:italic}
 .pill{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:.2rem;padding:.35rem;border-radius:999px;background:rgba(14,11,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);max-width:calc(100vw - 16px)}
 .pill a{padding:.45rem .95rem;border-radius:999px;text-decoration:none;font-size:.93rem;color:var(--mute);transition:background .2s,color .2s;white-space:nowrap}
 .pill a:hover{background:rgba(255,255,255,.1);color:var(--text)}
-.scrollhero{position:relative;height:300vh}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
-.pin .media{position:absolute;inset:-4%;will-change:transform}
-.pin video{width:100%;height:100%;object-fit:cover;display:block}
+.scrollhero{position:relative;height:100svh}
+.pin{position:relative;top:0;height:100svh;overflow:hidden;background:#000}
+.pin .media{position:absolute;inset:-2%;will-change:transform}
+.pin img.heroimg{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);animation:drift 26s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.06) translate3d(-1.6%,0,0)}to{transform:scale(1.06) translate3d(1.6%,0,0)}}
 .pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,18,.35),rgba(10,8,18,0) 30%,rgba(10,8,18,0) 55%,rgba(10,8,18,.75))}
 .card{position:absolute;left:clamp(1rem,5vw,4.5rem);bottom:clamp(1.2rem,7vh,4rem);z-index:3;max-width:min(560px,calc(100% - 2rem));padding:clamp(1.2rem,3vw,2rem);border-radius:22px;background:rgba(18,14,32,.42);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);transition:opacity .35s,transform .35s}
 .card h1,.card h2{font-size:clamp(2.4rem,6vw,4.6rem)}
@@ -67,22 +67,17 @@ h2.big{font-size:clamp(2.3rem,5.4vw,4rem);max-width:16ch}
 footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 footer a{margin-right:1.2rem}
 @media (max-width:860px){.item,.item.wide{grid-column:span 12}.item.gi{grid-column:span 6}.split{grid-template-columns:1fr}.hint{display:none}.pill a{padding:.4rem .6rem;font-size:.85rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.scrollhero{height:100svh}}
+@media (prefers-reduced-motion:reduce){.pin img.heroimg{animation:none}*{transition:none!important;scroll-behavior:auto!important}.scrollhero{height:100svh}}
 </style>
 </head>
 <body><nav class="pill" aria-label="Sections"><a href="#top">Home</a><a href="#products">Shop</a><a href="#prompts">Free prompts</a><a href="#startpage">Startpage</a><a href="#gear">Gear</a></nav>
 <div class="scrollhero" id="top">
  <div class="pin" id="pin" data-beat="1">
-  <div class="media" id="media"><video id="vid" src="media/hero.mp4" poster="media/hero.jpg" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="media" id="media"><img class="heroimg" src="media/desk-teal.jpg" alt="" fetchpriority="high" decoding="async"></div>
   <div class="card b1">
    <h1>Calm tools for people who work at night.</h1>
-   <p>A free dark startpage for your browser, free AI prompts and wallpapers. Everything on one shelf.</p>
+   <p>A free dark startpage for your browser, free AI prompts and wallpapers. Start free, pay only if you want more.</p>
    <a class="go" href="#products" aria-label="See the tools" data-ev="hero-go">&#8595;</a>
-  </div>
-  <div class="card b2">
-   <h2>Start free. Pay only if you want more.</h2>
-   <p>Four free downloads and a prompt you can copy right now. The full startpage is 7 euro.</p>
-   <a class="go" href="#prompts" aria-label="Try a free prompt" data-ev="hero-go2">&#8595;</a>
   </div>
   <span class="hint">Scroll</span>
  </div>
@@ -153,17 +148,17 @@ footer a{margin-right:1.2rem}
  if(pin||ref)ev("v3-arrive-"+(pin||ref));
 
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
- var hero=document.getElementById("top"),pinEl=document.getElementById("pin"),vid=document.getElementById("vid"),media=document.getElementById("media");
+ var hero=document.getElementById("top"),pinEl=document.getElementById("pin"),media=document.getElementById("media");
  var mx=0,my=0,p=0,target=0,ready=false;
- vid.addEventListener("loadedmetadata",function(){ready=true;vid.pause();});
+ 
  addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
  var tilts=[].slice.call(document.querySelectorAll(".tilt")),bgs=[].slice.call(document.querySelectorAll(".bgsec"));tilts.forEach(function(t){var s=t._s={hx:0,hy:0,hov:0,rx:0,ry:0},c=t.parentElement;c.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=c.getBoundingClientRect();s.hx=(e.clientX-r.left)/r.width-.5;s.hy=(e.clientY-r.top)/r.height-.5;s.hov=1;});c.addEventListener("pointerleave",function(){s.hov=0;});});
  function frame(){
   var h=hero.offsetHeight-innerHeight,y=Math.min(Math.max(-hero.getBoundingClientRect().top,0),h);
   target=h>0?y/h:0;p+=(target-p)*(reduce?1:.14);
-  if(ready&&vid.duration&&!reduce){var tt=p*(vid.duration-.05);if(Math.abs(vid.currentTime-tt)>.02)vid.currentTime=tt;}
-  media.style.transform="translate3d("+(-mx*26).toFixed(1)+"px,"+(-my*18).toFixed(1)+"px,0) scale("+(1+p*.012).toFixed(3)+")";
-  pinEl.setAttribute("data-beat",p>.5?"2":"1");
+  
+  media.style.transform="translate3d("+(-mx*12).toFixed(1)+"px,"+(-my*8).toFixed(1)+"px,0)";
+  
   var vh=innerHeight;
   tilts.forEach(function(t){var r=t.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;var s=t._s,c=(r.top+r.height/2-vh/2)/vh,tx=Math.max(-1,Math.min(1,c))*-7+s.hov*s.hy*-9,ty=s.hov*s.hx*10;s.rx+=(tx-s.rx)*.1;s.ry+=(ty-s.ry)*.1;t.style.transform="rotateX("+s.rx.toFixed(2)+"deg) rotateY("+s.ry.toFixed(2)+"deg)";});bgs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;s.firstElementChild.style.transform="translate3d(0,"+(r.top*-.12).toFixed(1)+"px,0)";});
   requestAnimationFrame(frame);
